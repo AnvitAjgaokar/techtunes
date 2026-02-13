@@ -1,0 +1,72 @@
+/* ── Reset ── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ── Design Tokens ── */
+:root {
+  --bg: #0a0a0f;
+  --card: #12121a;
+  --card-hover: #161622;
+  --accent1: #ff6b35;
+  --accent2: #00d4aa;
+  --accent3: #7c5cbf;
+  --text: #e8e8f0;
+  --muted: #6b6b80;
+  --border: #22222e;
+  --border-hover: #2e2e40;
+  --font-display: 'Syne', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+
+  /* Animation speeds */
+  --transition-fast: 0.18s ease;
+  --transition-base: 0.25s ease;
+  --transition-slow: 0.65s ease;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Grid background ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,107,53,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,107,53,0.035) 1px, transparent 1px);
+  background-size: 44px 44px;
+  pointer-events: none; z-index: 0;
+}
+
+/* ── Ambient glow ── */
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  background:
+    radial-gradient(ellipse 55% 35% at 15% 5%,  rgba(255,107,53,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 85% 90%, rgba(0,212,170,0.06)  0%, transparent 60%),
+    radial-gradient(ellipse 30% 30% at 50% 50%, rgba(124,92,191,0.04) 0%, transparent 60%);
+  pointer-events: none; z-index: 0;
+}
+
+/* ── Page wrapper ── */
+.page {
+  position: relative; z-index: 1;
+  max-width: 860px; margin: 0 auto;
+  padding: 0 24px 100px;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+/* ── Selection ── */
+::selection { background: rgba(255,107,53,0.25); color: var(--text); }
